@@ -5,8 +5,8 @@
 #
 # Signing, first match wins:
 #   1. KEYSTORE + KS_PASS + KEY_ALIAS from the environment (CI release builds),
-#   2. ~/.config/eko.repclock/signing.env (the release key on the maintainer's machine),
-#   3. ~/.android/debug.keystore (any other machine; such an APK won't update the installed app).
+#   2. a local signing.env file with the same three variables (path: SIGNING_ENV),
+#   3. the Android debug key (such an APK won't update the released app).
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -17,7 +17,7 @@ JAR=$SDK/platforms/android-34/android.jar
 D8=${D8:-$SDK/cmdline-tools/latest/bin/d8}
 [ -x "$D8" ] || { echo "missing $D8 — install the SDK package cmdline-tools;latest" >&2; exit 1; }
 OUT=build/eko.repclock.apk
-SIGNING_ENV=$HOME/.config/eko.repclock/signing.env
+SIGNING_ENV=${SIGNING_ENV:-$HOME/.config/eko.repclock/signing.env}
 if [ -z "${KEYSTORE:-}" ] && [ -f "$SIGNING_ENV" ]; then
   # shellcheck disable=SC1090
   . "$SIGNING_ENV"

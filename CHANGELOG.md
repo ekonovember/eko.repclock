@@ -26,9 +26,9 @@ A new app on the phone: different application id and signing key, so it installs
 
 ### Changed
 - Name: **RepClock** on the phone, repository `eko.repclock`, application id `pl.eko.repclock`
-  (was "Seria", `pl.eko.licznik`, repository `kali-timer`, folder `~/trening/licznik`).
+  (was "Seria", `pl.eko.licznik`, repository `kali-timer`).
 - Signed with a dedicated release key instead of the shared debug key.
-- `build.sh`: signing from env / `~/.config/eko.repclock/signing.env` / debug key; SDK path from
+- `build.sh`: signing from environment variables, a local signing file or the debug key; SDK path from
   `ANDROID_SDK_ROOT`/`ANDROID_HOME`; output `build/eko.repclock.apk`; compiler warnings fail the build;
   exit code 0 when not installing.
 - Code comments and README in English.

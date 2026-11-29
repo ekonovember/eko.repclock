@@ -20,7 +20,7 @@ rulesets).
 
 ## Signing key
 
-The release keystore lives outside the repository, on the maintainer's machine
-(`~/.config/eko.repclock/`, read automatically by `build.sh`), with an offline backup.
+The release keystore is never committed; it is kept outside the repository with an offline
+backup.
 **Losing it means no more updates** for existing installs: Android only updates an app signed
 with the same key, so a new key would need a new application id and a fresh install.
