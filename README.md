@@ -5,11 +5,15 @@
 A one-screen Android app for calisthenics sessions: a **set counter** and a **rest stopwatch**,
 readable from across the room. Shown on the phone as **RepClock**.
 
-<img src="icon/preview.png" width="128" alt="App icon">
+<p>
+  <img src="docs/screenshot.png" width="270" alt="RepClock: set counter at 3, stopwatch at 00:17 with the minute bar a quarter of the way round">
+  &nbsp;&nbsp;
+  <img src="icon/preview.png" width="128" alt="App icon">
+</p>
 
 ## Features
 
-- **Set counter (top half)** — big yellow number; tap = +1 (starts at 0), `RESET` → 0.
+- **Set counter (top half, labelled `SERIA`)** — big white number; tap = +1 (starts at 0), `RESET` → 0.
 - **Stopwatch (bottom half)** — `mm:ss` (`h:mm:ss` after an hour); tap the panel = start/stop.
   A red bar travels around the panel border once per minute. `RESET` always goes back to zero;
   if the stopwatch is running it keeps counting from 0 (no laps).
@@ -49,6 +53,7 @@ javac runs with `-Xlint:all -Werror`, so any compiler warning fails the build.
 | `src/pl/eko/repclock/MainActivity.java` | The whole app (views are built in code, no layouts) |
 | `AndroidManifest.xml` | Package `pl.eko.repclock`, `versionCode` / `versionName` |
 | `res/` | Launcher icons (generated) and colours |
+| `docs/screenshot.png` | README screenshot (OnePlus 8 Pro, status and navigation bars cropped) |
 | `icon/make_icon.py` | Icon generator (Pillow, Noto Sans Black) → `res/mipmap-*`, `icon/preview.png` |
 | `build.sh` | Build / install script |
 | `release-cert.sha256` | SHA-256 of the release signing certificate (public); CI refuses to publish anything else |
