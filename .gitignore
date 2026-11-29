@@ -1,0 +1,13 @@
+# build output
+build/
+*.apk
+*.idsig
+*.keystore
+*.jks
+
+# editors / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+__pycache__/
