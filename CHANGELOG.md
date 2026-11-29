@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.1] - 2026-11-29
+
+### Changed
+- Counter label `SERIA` → `SETS`, to match the English app name.
+
 ### Added
 - MIT licence.
 - Screenshot in the README.
@@ -47,6 +52,7 @@ A new app on the phone: different application id and signing key, so it installs
 First versions, before version control: set counter, stopwatch with the minute bar around the panel,
 screen-on toggle, state kept across restarts.
 
-[Unreleased]: https://github.com/ekonovember/eko.repclock/compare/v2.0...HEAD
+[Unreleased]: https://github.com/ekonovember/eko.repclock/compare/v2.1...HEAD
+[2.1]: https://github.com/ekonovember/eko.repclock/releases/tag/v2.1
 [2.0]: https://github.com/ekonovember/eko.repclock/releases/tag/v2.0
 [1.3]: https://github.com/ekonovember/eko.repclock/releases/tag/v1.3

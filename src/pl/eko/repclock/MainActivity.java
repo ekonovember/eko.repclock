@@ -69,7 +69,7 @@ public class MainActivity extends Activity {
         top.addView(countView, new FrameLayout.LayoutParams(-1, -1));
 
         TextView label = new TextView(this);
-        label.setText("SERIA");
+        label.setText("SETS");
         label.setTextColor(GREY);
         label.setTypeface(heavy);
         label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);

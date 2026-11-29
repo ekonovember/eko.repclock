@@ -13,7 +13,7 @@ readable from across the room. Shown on the phone as **RepClock**.
 
 ## Features
 
-- **Set counter (top half, labelled `SERIA`)** — big white number; tap = +1 (starts at 0), `RESET` → 0.
+- **Set counter (top half, labelled `SETS`)** — big white number; tap = +1 (starts at 0), `RESET` → 0.
 - **Stopwatch (bottom half)** — `mm:ss` (`h:mm:ss` after an hour); tap the panel = start/stop.
   A red bar travels around the panel border once per minute. `RESET` always goes back to zero;
   if the stopwatch is running it keeps counting from 0 (no laps).
