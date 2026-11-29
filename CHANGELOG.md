@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- MIT licence.
+
 ## [2.0] - 2026-11-29
 
 A new app on the phone: different application id and signing key, so it installs **next to** the old

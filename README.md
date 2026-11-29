@@ -85,3 +85,7 @@ Releases are built, signed and published by CI from a tag:
 The release keystore is `~/.config/eko.repclock/release.jks`, password in `signing.env` next to it
 (both `chmod 600`, never committed). Keep an offline copy of both: **losing the key means no more
 updates** — the next build would need a new application id and a fresh install.
+
+## License
+
+[MIT](LICENSE) © 2026 Maciej Welchar
