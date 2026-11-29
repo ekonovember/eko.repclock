@@ -1,14 +1,22 @@
-# eko.repclock
+<p align="center">
+  <img src="icon/preview.png" width="128" alt="RepClock icon">
+</p>
 
-[![build](https://github.com/ekonovember/eko.repclock/actions/workflows/build.yml/badge.svg)](https://github.com/ekonovember/eko.repclock/actions/workflows/build.yml)
+<h1 align="center">eko.repclock</h1>
 
-A one-screen Android app for calisthenics sessions: a **set counter** and a **rest stopwatch**,
-readable from across the room. Shown on the phone as **RepClock**.
+<p align="center">
+  <a href="https://github.com/ekonovember/eko.repclock/actions/workflows/build.yml"><img src="https://github.com/ekonovember/eko.repclock/actions/workflows/build.yml/badge.svg" alt="build"></a>
+  <a href="https://github.com/ekonovember/eko.repclock/releases/latest"><img src="https://img.shields.io/github/v/release/ekonovember/eko.repclock" alt="latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/ekonovember/eko.repclock" alt="MIT licence"></a>
+</p>
 
-<p>
+<p align="center">
+  A one-screen Android app for calisthenics sessions: a <b>set counter</b> and a <b>rest stopwatch</b>,<br>
+  readable from across the room. Shown on the phone as <b>RepClock</b>.
+</p>
+
+<p align="center">
   <img src="docs/screenshot.png" width="270" alt="RepClock: set counter at 3, stopwatch at 00:17 with the minute bar a quarter of the way round">
-  &nbsp;&nbsp;
-  <img src="icon/preview.png" width="128" alt="App icon">
 </p>
 
 ## Features
