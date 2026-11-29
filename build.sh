@@ -10,6 +10,7 @@ BT=$SDK/build-tools/34.0.0
 JAR=$SDK/platforms/android-34/android.jar
 # d8 from build-tools 34 crashes on classes produced by javac 21; the cmdline-tools one works.
 D8=$SDK/cmdline-tools/latest/bin/d8
+[ -x "$D8" ] || { echo "missing $D8 — install the SDK package cmdline-tools;latest" >&2; exit 1; }
 KS=${KEYSTORE:-$HOME/.android/debug.keystore}
 OUT=build/kali-timer.apk
 
