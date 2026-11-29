@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- README rewritten for users (what it is, how to use it, how to install); build and
+  contribution notes moved to `CONTRIBUTING.md`, release process to `docs/RELEASING.md`.
+
 ## [2.1] - 2026-11-29
 
 ### Changed

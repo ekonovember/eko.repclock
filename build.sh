@@ -5,7 +5,7 @@
 #
 # Signing, first match wins:
 #   1. KEYSTORE + KS_PASS + KEY_ALIAS from the environment (CI release builds),
-#   2. ~/.config/eko.repclock/signing.env (the release key on eko's laptop),
+#   2. ~/.config/eko.repclock/signing.env (the release key on the maintainer's machine),
 #   3. ~/.android/debug.keystore (any other machine; such an APK won't update the installed app).
 set -euo pipefail
 cd "$(dirname "$0")"

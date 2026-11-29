@@ -2,7 +2,7 @@
   <img src="icon/preview.png" width="128" alt="RepClock icon">
 </p>
 
-<h1 align="center">eko.repclock</h1>
+<h1 align="center">RepClock</h1>
 
 <p align="center">
   <a href="https://github.com/ekonovember/eko.repclock/actions/workflows/build.yml"><img src="https://github.com/ekonovember/eko.repclock/actions/workflows/build.yml/badge.svg" alt="build"></a>
@@ -11,93 +11,66 @@
 </p>
 
 <p align="center">
-  A one-screen Android app for calisthenics sessions: a <b>set counter</b> and a <b>rest stopwatch</b>,<br>
-  readable from across the room. Shown on the phone as <b>RepClock</b>.
+  <b>A set counter and a rest timer on one screen — big enough to read from the floor.</b><br>
+  For calisthenics, strength training, or anything where you count sets and time the breaks.
 </p>
 
 <p align="center">
   <img src="docs/screenshot.png" width="270" alt="RepClock: set counter at 3, stopwatch at 00:17 with the minute bar a quarter of the way round">
 </p>
 
-## Features
+## Why
 
-- **Set counter (top half, labelled `SETS`)** — big white number; tap = +1 (starts at 0), `RESET` → 0.
-- **Stopwatch (bottom half)** — `mm:ss` (`h:mm:ss` after an hour); tap the panel = start/stop.
-  A red bar travels around the panel border once per minute. `RESET` always goes back to zero;
-  if the stopwatch is running it keeps counting from 0 (no laps).
-- **Screen-on toggle (top-left, `ON`/`OFF`)** — keeps the display awake (`FLAG_KEEP_SCREEN_ON`).
-  Resets to `ON` on every app start.
-- State (set count, stopwatch) survives closing the app; the stopwatch runs on the system clock,
-  so it keeps time in the background.
-- Black background, muted red accents, orange digits while the stopwatch runs. Portrait only.
+During a workout you want two numbers: *which set am I on* and *how long have I been resting*.
+Generic stopwatch apps have small digits, lap buttons and menus, and the screen goes dark
+between sets. RepClock shows just those two numbers, huge, and keeps the screen on.
 
-Requires Android 8.0 (API 26) or newer; targets API 34. No permissions, no network, no dependencies.
+## How to use
 
-## Build
+1. Put the phone where you can see it from your training spot.
+2. **Finished a set? Tap the top half** — the set count goes up by one.
+3. **Tap the timer** to start your rest. A red bar runs round the timer once per minute,
+   so you can judge the break at a glance without reading the digits.
+4. Tap the timer again to stop it, or press its **RESET** to start the next rest from zero
+   (if it is running, it keeps running from zero).
+5. **RESET** under the counter starts a new exercise from 0.
 
-No Gradle — `build.sh` calls the SDK tools directly (aapt2 → javac → d8 → zipalign → apksigner).
+The **ON / OFF** button in the corner keeps the screen awake (ON) or lets it sleep normally (OFF).
 
-Requirements: JDK 17+ and an Android SDK with `platforms;android-34`, `build-tools;34.0.0`
-and `cmdline-tools;latest`. The SDK is taken from `$ANDROID_SDK_ROOT`, then `$ANDROID_HOME`,
-then `~/Android/Sdk`.
+Close the app or lock the phone whenever you like — the set count and the timer are still
+there when you come back, and the timer keeps counting in the meantime.
 
-```bash
-./build.sh            # → build/eko.repclock.apk
-./build.sh install    # build, adb install -r, launch on the connected phone
+## Install
+
+1. On your Android phone, open the [latest release](https://github.com/ekonovember/eko.repclock/releases/latest)
+   and download **`eko.repclock-vX.Y.apk`**.
+2. Open the downloaded file. Android will ask you to allow installing apps from your browser
+   or file manager — allow it for this install.
+3. Open **RepClock** from your app list.
+
+New versions install over the old one; your phone keeps the app's state.
+
+Requirements: Android 8.0 or newer. The app asks for **no permissions**, has **no internet
+access**, no ads and no tracking.
+
+<details>
+<summary>Verify the download (optional)</summary>
+
+Every release is built and signed by GitHub Actions from the tagged source. The signing
+certificate's SHA-256 is:
+
+```
+ba84e9f1da4baba0a7cce28b2ce98145d3effc00534e16e27c9564c30075f777
 ```
 
-Signing (first match wins): `KEYSTORE` + `KS_PASS` + `KEY_ALIAS` from the environment (CI),
-then `~/.config/eko.repclock/signing.env` (the release key on the maintainer's laptop),
-then `~/.android/debug.keystore`. A debug-signed APK does **not** install over the release build.
-javac runs with `-Xlint:all -Werror`, so any compiler warning fails the build.
+Check it with `apksigner verify --print-certs eko.repclock-vX.Y.apk` from the Android SDK.
+</details>
 
-> d8 from `build-tools;34.0.0` crashes on classes compiled by javac 21; the script uses the d8
-> from `cmdline-tools/latest`, which works.
+## Feedback
 
-## Project layout
-
-| Path | What |
-|---|---|
-| `src/pl/eko/repclock/MainActivity.java` | The whole app (views are built in code, no layouts) |
-| `AndroidManifest.xml` | Package `pl.eko.repclock`, `versionCode` / `versionName` |
-| `res/` | Launcher icons (generated) and colours |
-| `docs/screenshot.png` | README screenshot (OnePlus 8 Pro, status and navigation bars cropped) |
-| `icon/make_icon.py` | Icon generator (Pillow, Noto Sans Black) → `res/mipmap-*`, `icon/preview.png` |
-| `build.sh` | Build / install script |
-| `release-cert.sha256` | SHA-256 of the release signing certificate (public); CI refuses to publish anything else |
-
-The application id `pl.eko.repclock` and the signing key must never change: Android installs an
-update only over an app with the same id **and** the same signing certificate.
-
-## Development
-
-- `main` is always buildable; work on a branch and open a PR. CI (`.github/workflows/build.yml`)
-  builds the APK on every push and PR and uploads it as an artifact (debug-signed).
-- Commit messages: imperative, short subject (`Add lap button`, `Fix reset while running`).
-- Every user-visible change gets a line in [CHANGELOG.md](CHANGELOG.md) under *Unreleased*.
-- Dependabot opens monthly PRs for GitHub Actions versions.
-
-### Releasing
-
-Releases are built, signed and published by CI from a tag:
-
-1. Bump `android:versionCode` (+1) and `android:versionName` in `AndroidManifest.xml`.
-2. Move the *Unreleased* entries in `CHANGELOG.md` to a new `## [X.Y] - YYYY-MM-DD` section.
-3. Commit, then tag and push:
-   ```bash
-   git commit -am "Release vX.Y" && git tag -a vX.Y -m "vX.Y" && git push --follow-tags
-   ```
-4. CI checks tag = `versionName` and that the changelog has the section, signs with the release key
-   (repository secrets `RELEASE_KEYSTORE_B64`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`),
-   verifies the certificate against `release-cert.sha256`, and creates the GitHub release with
-   `eko.repclock-vX.Y.apk` and the changelog section as notes.
-5. On the phone: download the APK from the release and install it (it updates in place).
-
-### Signing key
-
-The release keystore is `~/.config/eko.repclock/release.jks`, password in `signing.env` next to it
-(both `chmod 600`, never committed). Keep an offline copy of both: **losing the key means no more
-updates** — the next build would need a new application id and a fresh install.
+Found a bug or have an idea? [Open an issue](https://github.com/ekonovember/eko.repclock/issues).
+Want to build it yourself or send a change? See [CONTRIBUTING.md](CONTRIBUTING.md).
+What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
