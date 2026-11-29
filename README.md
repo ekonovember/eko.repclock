@@ -1,9 +1,9 @@
-# kali-timer
+# eko.repclock
 
-[![build](https://github.com/ekonovember/kali-timer/actions/workflows/build.yml/badge.svg)](https://github.com/ekonovember/kali-timer/actions/workflows/build.yml)
+[![build](https://github.com/ekonovember/eko.repclock/actions/workflows/build.yml/badge.svg)](https://github.com/ekonovember/eko.repclock/actions/workflows/build.yml)
 
 A one-screen Android app for calisthenics sessions: a **set counter** and a **rest stopwatch**,
-readable from across the room. Shown on the phone as **Seria**.
+readable from across the room. Shown on the phone as **RepClock**.
 
 <img src="icon/preview.png" width="128" alt="App icon">
 
@@ -30,11 +30,13 @@ and `cmdline-tools;latest`. The SDK is taken from `$ANDROID_SDK_ROOT`, then `$AN
 then `~/Android/Sdk`.
 
 ```bash
-./build.sh            # → build/kali-timer.apk
+./build.sh            # → build/eko.repclock.apk
 ./build.sh install    # build, adb install -r, launch on the connected phone
 ```
 
-The APK is signed with `~/.android/debug.keystore` (override with `KEYSTORE=…`), created if missing.
+Signing (first match wins): `KEYSTORE` + `KS_PASS` + `KEY_ALIAS` from the environment (CI),
+then `~/.config/eko.repclock/signing.env` (the release key on the maintainer's laptop),
+then `~/.android/debug.keystore`. A debug-signed APK does **not** install over the release build.
 javac runs with `-Xlint:all -Werror`, so any compiler warning fails the build.
 
 > d8 from `build-tools;34.0.0` crashes on classes compiled by javac 21; the script uses the d8
@@ -44,33 +46,42 @@ javac runs with `-Xlint:all -Werror`, so any compiler warning fails the build.
 
 | Path | What |
 |---|---|
-| `src/pl/eko/licznik/MainActivity.java` | The whole app (views are built in code, no layouts) |
-| `AndroidManifest.xml` | Package `pl.eko.licznik`, `versionCode` / `versionName` |
+| `src/pl/eko/repclock/MainActivity.java` | The whole app (views are built in code, no layouts) |
+| `AndroidManifest.xml` | Package `pl.eko.repclock`, `versionCode` / `versionName` |
 | `res/` | Launcher icons (generated) and colours |
 | `icon/make_icon.py` | Icon generator (Pillow, Noto Sans Black) → `res/mipmap-*`, `icon/preview.png` |
 | `build.sh` | Build / install script |
+| `release-cert.sha256` | SHA-256 of the release signing certificate (public); CI refuses to publish anything else |
 
-The package name stays `pl.eko.licznik` (the app's original name) so updates install over the
-existing app on the phone. Changing it would mean a fresh install and lost state.
+The application id `pl.eko.repclock` and the signing key must never change: Android installs an
+update only over an app with the same id **and** the same signing certificate.
 
 ## Development
 
 - `main` is always buildable; work on a branch and open a PR. CI (`.github/workflows/build.yml`)
-  builds the APK on every push and PR and uploads it as an artifact.
+  builds the APK on every push and PR and uploads it as an artifact (debug-signed).
 - Commit messages: imperative, short subject (`Add lap button`, `Fix reset while running`).
 - Every user-visible change gets a line in [CHANGELOG.md](CHANGELOG.md) under *Unreleased*.
+- Dependabot opens monthly PRs for GitHub Actions versions.
 
 ### Releasing
 
-1. Bump `android:versionCode` (+1) and `android:versionName` in `AndroidManifest.xml`.
-2. Move the *Unreleased* entries in `CHANGELOG.md` under the new version with today's date.
-3. Build locally and install: `./build.sh install`.
-4. Commit, tag and publish:
-   ```bash
-   git commit -am "Release vX.Y" && git tag vX.Y && git push --follow-tags
-   gh release create vX.Y build/kali-timer.apk --notes-from-tag   # or --notes "…"
-   ```
-   CI checks that the tag matches `versionName`.
+Releases are built, signed and published by CI from a tag:
 
-Release APKs are built **locally**, signed with the same key as the app on the phone. The CI
-artifact is signed with a throwaway debug key, so it will not install over the existing app.
+1. Bump `android:versionCode` (+1) and `android:versionName` in `AndroidManifest.xml`.
+2. Move the *Unreleased* entries in `CHANGELOG.md` to a new `## [X.Y] - YYYY-MM-DD` section.
+3. Commit, then tag and push:
+   ```bash
+   git commit -am "Release vX.Y" && git tag -a vX.Y -m "vX.Y" && git push --follow-tags
+   ```
+4. CI checks tag = `versionName` and that the changelog has the section, signs with the release key
+   (repository secrets `RELEASE_KEYSTORE_B64`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`),
+   verifies the certificate against `release-cert.sha256`, and creates the GitHub release with
+   `eko.repclock-vX.Y.apk` and the changelog section as notes.
+5. On the phone: download the APK from the release and install it (it updates in place).
+
+### Signing key
+
+The release keystore is `~/.config/eko.repclock/release.jks`, password in `signing.env` next to it
+(both `chmod 600`, never committed). Keep an offline copy of both: **losing the key means no more
+updates** — the next build would need a new application id and a fresh install.

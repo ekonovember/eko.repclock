@@ -6,14 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [2.0] - 2026-11-29
+
+A new app on the phone: different application id and signing key, so it installs **next to** the old
+"Seria" (uninstall that one). Set count and stopwatch state start from zero.
+
 ### Changed
-- Project moved to its own repository, `kali-timer` (was `~/trening/licznik`).
-- `build.sh`: SDK path from `ANDROID_SDK_ROOT`/`ANDROID_HOME`, output in `build/kali-timer.apk`,
-  compiler warnings fail the build, exit code 0 when not installing.
+- Name: **RepClock** on the phone, repository `eko.repclock`, application id `pl.eko.repclock`
+  (was "Seria", `pl.eko.licznik`, repository `kali-timer`, folder `~/trening/licznik`).
+- Signed with a dedicated release key instead of the shared debug key.
+- `build.sh`: signing from env / `~/.config/eko.repclock/signing.env` / debug key; SDK path from
+  `ANDROID_SDK_ROOT`/`ANDROID_HOME`; output `build/eko.repclock.apk`; compiler warnings fail the build;
+  exit code 0 when not installing.
 - Code comments and README in English.
 
 ### Added
-- CI build on GitHub Actions; Dependabot for workflow actions.
+- CI on GitHub Actions: build on every push/PR; on a `vX.Y` tag a signed release with the APK,
+  checked against the pinned certificate (`release-cert.sha256`).
+- Dependabot for workflow actions.
 
 ## [1.3] - 2026-11-28
 
@@ -33,5 +43,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 First versions, before version control: set counter, stopwatch with the minute bar around the panel,
 screen-on toggle, state kept across restarts.
 
-[Unreleased]: https://github.com/ekonovember/kali-timer/compare/v1.3...HEAD
-[1.3]: https://github.com/ekonovember/kali-timer/releases/tag/v1.3
+[Unreleased]: https://github.com/ekonovember/eko.repclock/compare/v2.0...HEAD
+[2.0]: https://github.com/ekonovember/eko.repclock/releases/tag/v2.0
+[1.3]: https://github.com/ekonovember/eko.repclock/releases/tag/v1.3
